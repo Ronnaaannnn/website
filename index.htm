@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>For 𝒜𝒶𝓈𝒽𝓇𝒾𝓎𝒶 ♡</title>
+  <link rel="icon" href="assets/rose-flower.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell" id="appShell">
+    <div class="garden-veil" aria-hidden="true"></div>
+    <div class="paw-layer" id="pawLayer" aria-hidden="true"></div>
+    <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+
+    <!-- Top Fixed HUD -->
+    <header class="hud">
+      <div class="hud-hearts" aria-label="Story progress">
+        <span class="progress-heart" data-heart="1" aria-label="Chapter 1 heart">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-8.7C.7 9.1 2.4 5 6.2 4.3c2.2-.4 4.4.6 5.8 2.4 1.4-1.8 3.6-2.8 5.8-2.4 3.8.7 5.5 4.8 3.7 8-2.5 4.2-9.5 8.7-9.5 8.7z"/></svg>
+        </span>
+        <span class="progress-heart" data-heart="2" aria-label="Chapter 2 heart">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-8.7C.7 9.1 2.4 5 6.2 4.3c2.2-.4 4.4.6 5.8 2.4 1.4-1.8 3.6-2.8 5.8-2.4 3.8.7 5.5 4.8 3.7 8-2.5 4.2-9.5 8.7-9.5 8.7z"/></svg>
+        </span>
+        <span class="progress-heart" data-heart="3" aria-label="Chapter 3 heart">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-8.7C.7 9.1 2.4 5 6.2 4.3c2.2-.4 4.4.6 5.8 2.4 1.4-1.8 3.6-2.8 5.8-2.4 3.8.7 5.5 4.8 3.7 8-2.5 4.2-9.5 8.7-9.5 8.7z"/></svg>
+        </span>
+        <span class="hud-chapter" id="hudChapter">Song</span>
+      </div>
+
+      <button class="sound-btn" id="soundBtn" type="button" aria-label="Toggle sound">
+        <svg id="soundIconOn" viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+          <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+        </svg>
+        <svg id="soundIconOff" viewBox="0 0 24 24" style="display:none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="22" y1="9" x2="16" y2="15"></line>
+          <line x1="16" y1="9" x2="22" y2="15"></line>
+        </svg>
+        <span id="soundLabel">Sound On</span>
+      </button>
+    </header>
+
+    <!-- SCROLLABLE STORY FLOW: SPOTIFY PLAYER -> LETTER -> YES/NO -> PLAY GAMES -->
+    <div class="story-scroll active" id="storyScroll">
+      <!-- 1. SPOTIFY-STYLE SONG PAGE -->
+      <section class="story-section spotify-section" id="sec-spotify" aria-label="Now Playing">
+        <div class="spotify-card" id="spotifyCard">
+          <div class="spotify-topbar">
+            <span class="spotify-badge">
+              <span class="eq-bars" id="eqBars" aria-hidden="true"><i></i><i></i><i></i></span>
+              NOW PLAYING FOR 𝒜𝒶𝓈𝒽𝓇𝒾𝓎𝒶
+            </span>
+          </div>
+
+          <div class="album-frame" id="albumFrame">
+            <img src="assets/cats-cuddle.jpg" alt="Watercolor kittens surrounded by roses and white lilies">
+            <img class="album-flower top-left" src="assets/rose-flower.png" alt="">
+            <img class="album-flower bottom-right" src="assets/white-lily.png" alt="">
+          </div>
+
+          <div class="track-row">
+            <div class="track-meta">
+              <h1 class="track-title">Written Just For You</h1>
+              <p class="track-artist">For 𝒜𝒶𝓈𝒽𝓇𝒾𝓎𝒶 ♡</p>
+            </div>
+            <button class="like-heart-btn liked" id="spotifyLikeBtn" type="button" aria-label="Like song">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-8.7C.7 9.1 2.4 5 6.2 4.3c2.2-.4 4.4.6 5.8 2.4 1.4-1.8 3.6-2.8 5.8-2.4 3.8.7 5.5 4.8 3.7 8-2.5 4.2-9.5 8.7-9.5 8.7z"/></svg>
+            </button>
+          </div>
+
+          <div class="scrubber-wrap">
+            <input class="spotify-range" id="songSeek" type="range" min="0" max="100" value="0" aria-label="Song progress">
+            <div class="time-row">
+              <span id="songCurrentTime">0:00</span>
+              <span id="songDuration">--:--</span>
+            </div>
+          </div>
+
+          <div class="player-controls">
+            <button class="ctrl-icon" type="button" aria-label="Shuffle" tabindex="-1">
+              <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </button>
+            <button class="ctrl-icon" id="restartSongBtn" type="button" aria-label="Restart song">
+              <svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+            </button>
+            <button class="play-circle-btn" id="spotifyPlayBtn" type="button" aria-label="Play song">
+              <svg id="playGlyph" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+              <svg id="pauseGlyph" viewBox="0 0 24 24" style="display:none;"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <button class="ctrl-icon" id="skipToLetterBtn" type="button" aria-label="Next to letter">
+              <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            </button>
+            <button class="ctrl-icon active-dot" type="button" aria-label="Loop" tabindex="-1">
+              <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="scroll-down-pill" id="scrollDownPill" type="button">
+          <span>Scroll down</span>
+          <svg viewBox="0 0 24 24"><path d="M12 5v14"/><polyline points="19 12 12 19 5 12"/></svg>
+        </button>
+      </section>
+
+      <!-- 2. THE LETTER SECTION -->
+      <section class="story-section letter-section" id="sec-letter" aria-label="Love Letter">
+        <div class="envelope-stage">
+          <div class="dedication-banner">
+            <p class="storybook-kicker">Chapter One · Scroll Story</p>
+            <h2 class="dedication-name">A Letter For 𝒜𝒶𝓈𝒽𝓇𝒾𝓎𝒶</h2>
+            <p class="storybook-sub">Tap the wax seal to open your letter.</p>
+          </div>
+
+          <button class="envelope-btn" id="openEnvelopeBtn" type="button" aria-label="Open sealed envelope">
+            <div class="envelope-shadow"></div>
+            <img class="envelope-sprig left" src="assets/white-lily.png" alt="">
+            <img class="envelope-sprig right" src="assets/rose-flower.png" alt="">
+            <div class="envelope-body">
+              <div class="envelope-letter-peek">
+                <span>For 𝒜𝒶𝓈𝒽𝓇𝒾𝓎𝒶 ♡</span>
+              </div>
+              <div class="envelope-pocket"></div>
+              <div class="envelope-flap" id="envelopeFlap"></div>
+              <div class="wax-seal" id="waxSeal">
+                <svg viewBox="0 0 24 24"><path d="M12 20.5s-6.8-4.4-9.2-8.4C1.1 9 2.7 5.2 6.3 4.5c2.1-.4 4.2.5 5.7 2.2 1.5-1.7 3.6-2.6 5.7-2.2 3.6.7 5.2 4.5 3.5 7.6-2.4 4-9.2 8.4-9.2 8.4z"/></svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Unfolded letter card (appears cleanly when envelope opens) -->
+          <article class="opened-letter-card" id="openedLetterCard" aria-live="polite">
+            <p class="letter-salutation">Dearest 𝒜𝒶𝓈𝒽𝓇𝒾𝓎𝒶,</p>
+            <p class="letter-poem">
+              “You're like a little cat,<br>
+              a bit shorter than me,<br>
+              and I wrote this song just for you.”
+            </p>
+            <p class="letter-sign">With roses, white lilies &amp; a purr ♡</p>
+            <button class="scroll-down-pill small" id="scrollToQuestionBtn" type="button">
+              <span>Scroll down to answer</span>
+              <svg viewBox="0 0 24 24"><path d="M12 5v14"/><polyline points="19 12 12 19 5 12"/></svg>
+            </button>
+          </article>
+
+          <div class="tap-hint" id="envelopeHint">
+            <span>Tap the wax seal to read ♡</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. YES OR NO QUESTION SECTION -->
+      <section class="story-section question-section" id="sec-question" aria-label="Final question">
+        <div class="question-card" id="questionCard">
+          <p class="storybook-kicker">For 𝒜𝒶𝓈𝒽𝓇𝒾𝓎𝒶</p>
+          <div class="question-poem">
+            <p>“You're like a little cat,</p>
+            <p>a bit shorter than me,</p>
+            <p>and I wrote this song just for you.”</p>
+          </div>
+          <h2 class="question-heading">What is your answer?</h2>
+
+          <div class="choice-playground" id="choicePlayground">
+            <button class="btn-primary yes-btn" id="yesBtn" type="button">Yes ♡</button>
+            <button class="btn-secondary no-btn" id="noBtn" type="button">No</button>
+          </div>
+          <p class="dodge-note" id="dodgeNote"></p>
+        </div>
+
+        <!-- Inline Yes Celebration Banner (revealed when Yes is tapped!) -->
+        <div class="yes-bloom-banner" id="yesBloomBanner">
+          <div class="mini-cuddle-wrap">
+            <img class="mini-cuddle-photo" src="assets/cats-cuddle.jpg" alt="Two watercolor cats cuddling">
+            <img class="mini-bloom b1" src="assets/rose-flower.png" alt="">
+            <img class="mini-bloom b2" src="assets/white-lily.png" alt="">
+          </div>
+          <h3>Yay, 𝒜𝒶𝓈𝒽𝓇𝒾𝓎𝒶! ♡</h3>
+          <p>Flowers bloomed &amp; our two little cats are cuddling! Now scroll down or tap below to play your garden games.</p>
+          <button class="btn-primary" id="yesToGamesBtn" type="button">Play Garden Games →</button>
+        </div>
+      </section>
+
+      <!-- 4. PLAY GAMES INVITATION SECTION -->
+      <section class="story-section games-intro-section" id="sec-games" aria-label="Play Garden Games">
+        <div class="games-arcade-card">
+          <div class="arcade-cats-row">
+            <img src="assets/cat-catcher.png" alt="Catcher kitten">
+            <img src="assets/cat-peeking.png" alt="Peeking kitten">
+          </div>
+          <p class="storybook-kicker">Storybook Arcade</p>
+          <h2 class="storybook-title">Play the 3 Garden Games</h2>
+          <p class="storybook-sub">
+            Catch 10 falling roses, match pairs of cats, lilies &amp; roses, and boop the peeking kitty 5 times to collect all 3 progress hearts!
+          </p>
+          <ul class="arcade-list">
+            <li><span>I</span> Catch 10 Falling Roses</li>
+            <li><span>II</span> Garden Memory Pairs</li>
+            <li><span>III</span> Find the Peeking Kitty</li>
+          </ul>
+          <button class="btn-primary" id="launchGamesBtn" type="button">Start Playing →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- GAME SCREENS LAYER (LEVEL 1 -> LEVEL 2 -> LEVEL 3 -> GRAND FINALE) -->
+    <div class="screens" id="gameScreens">
+      <!-- SCREEN 1: LEVEL 1 - CATCH 10 FALLING ROSES -->
+      <section class="screen screen-game" id="screen-level1" aria-label="Level 1: Catch falling roses">
+        <div class="level-header">
+          <p class="storybook-kicker">Chapter I</p>
+          <h2 class="storybook-title">Catch 10 Falling Roses</h2>
+          <p class="storybook-sub">Slide our little kitty left &amp; right to gather roses.</p>
+          <div class="level-meter">
+            <span id="roseCountText">0 / 10</span>
+            <div class="meter-track"><div class="meter-fill" id="roseMeterFill"></div></div>
+          </div>
+        </div>
+
+        <div class="catch-arena" id="catchArena">
+          <div class="arena-meadow"></div>
+          <div class="catcher-cat" id="catcherCat">
+            <img src="assets/cat-catcher.png" alt="Cute kitten holding a basket">
+          </div>
+          <div class="drag-guide" id="dragGuide">↔ Drag anywhere here to glide</div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: LEVEL 2 - MEMORY MATCH -->
+      <section class="screen screen-game" id="screen-level2" aria-label="Level 2: Match garden pairs">
+        <div class="level-header">
+          <p class="storybook-kicker">Chapter II</p>
+          <h2 class="storybook-title">Garden Pairs</h2>
+          <p class="storybook-sub">Flip cards to pair cute cats, white lilies &amp; roses.</p>
+          <div class="level-meter">
+            <span id="pairCountText">0 / 6 Pairs</span>
+            <div class="meter-track"><div class="meter-fill" id="pairMeterFill"></div></div>
+          </div>
+        </div>
+
+        <div class="memory-grid" id="memoryGrid"></div>
+      </section>
+
+      <!-- SCREEN 3: LEVEL 3 - TAP PEEKING CAT 5 TIMES -->
+      <section class="screen screen-game" id="screen-level3" aria-label="Level 3: Find the peeking cat">
+        <div class="level-header">
+          <p class="storybook-kicker">Chapter III</p>
+          <h2 class="storybook-title">Peek-a-Boo Kitty</h2>
+          <p class="storybook-sub">Tap the little cat 5 times as it peeks from the flowers!</p>
+          <div class="level-meter">
+            <span id="peekCountText">0 / 5 Boops</span>
+            <div class="meter-track"><div class="meter-fill" id="peekMeterFill"></div></div>
+          </div>
+        </div>
+
+        <div class="meadow-stage" id="meadowStage">
+          <div class="meadow-toast" id="meadowToast">Found me! ♡</div>
+          <div class="bush-spot" data-bush="0">
+            <button class="peek-cat-btn" type="button" aria-label="Tap the peeking cat">
+              <img src="assets/cat-peeking.png" alt="Peeking kitten">
+            </button>
+            <img class="bush-cover" src="assets/garden-bush.png" alt="">
+          </div>
+          <div class="bush-spot" data-bush="1">
+            <button class="peek-cat-btn" type="button" aria-label="Tap the peeking cat">
+              <img src="assets/cat-peeking.png" alt="Peeking kitten">
+            </button>
+            <img class="bush-cover" src="assets/garden-bush.png" alt="">
+          </div>
+          <div class="bush-spot" data-bush="2">
+            <button class="peek-cat-btn" type="button" aria-label="Tap the peeking cat">
+              <img src="assets/cat-peeking.png" alt="Peeking kitten">
+            </button>
+            <img class="bush-cover" src="assets/garden-bush.png" alt="">
+          </div>
+          <div class="bush-spot" data-bush="3">
+            <button class="peek-cat-btn" type="button" aria-label="Tap the peeking cat">
+              <img src="assets/cat-peeking.png" alt="Peeking kitten">
+            </button>
+            <img class="bush-cover" src="assets/garden-bush.png" alt="">
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: GRAND FINALE -->
+      <section class="screen" id="screen-finale" aria-label="Celebration">
+        <div class="finale-wrap" id="finaleWrap">
+          <div class="cuddle-medallion" id="cuddleMedallion">
+            <img class="cuddle-photo" src="assets/cats-cuddle.jpg" alt="Two cute watercolor cats cuddling among roses and white lilies">
+            <img class="bloom-flower f1" src="assets/rose-flower.png" alt="">
+            <img class="bloom-flower f2" src="assets/white-lily.png" alt="">
+            <img class="bloom-flower f3" src="assets/white-lily.png" alt="">
+            <img class="bloom-flower f4" src="assets/rose-flower.png" alt="">
+          </div>
+
+          <div class="finale-card">
+            <h2>Yay, 𝒜𝒶𝓈𝒽𝓇𝒾𝓎𝒶! ♡</h2>
+            <p>“You're like a little cat, a bit shorter than me, and I wrote this song just for you.”</p>
+          </div>
+
+          <div class="finale-actions">
+            <button class="btn-secondary replay-btn" id="replayBtn" type="button">Back to Song ↺</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- LINE UNLOCK OVERLAY -->
+    <div class="reveal-overlay" id="revealOverlay" role="dialog" aria-modal="true" aria-labelledby="revealTitle">
+      <div class="reveal-card" id="revealCard">
+        <div class="reveal-badge">
+          <img id="revealBadgeImg" src="assets/rose-flower.png" alt="">
+        </div>
+        <p class="storybook-kicker" id="revealTitle">Line Unlocked</p>
+        <div class="poem-stack" id="poemStack"></div>
+        <button class="btn-primary" id="revealNextBtn" type="button">Continue →</button>
+      </div>
+    </div>
+
+    <audio id="bgSong" preload="auto" loop playsinline>
+      <source src="song.mp3" type="audio/mpeg">
+      <source src="Song.mp3" type="audio/mpeg">
+    </audio>
+  </main>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/confetti.browser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
